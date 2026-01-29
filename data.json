@@ -1,11 +1,7 @@
 {
   "repository": "action-repo",
   "purpose": "GitHub webhook testing",
-  "events_to_test": [
-    "push",
-    "pull_request",
-    "release"
-  ],
+  "events_to_test": ["push", "pull_request", "release"],
   "sample_data": {
     "name": "TechStaX Assessment",
     "version": "1.0.0",

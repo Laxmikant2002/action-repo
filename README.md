@@ -13,19 +13,23 @@ This repository is used to test GitHub webhooks for the TechStaX Developer Asses
 ## Testing Webhooks
 
 ### Push Events
+
 - Edit any file and push to trigger PUSH events
 - Create new branches and push
 
 ### Pull Request Events
+
 - Create a pull request to trigger PULL_REQUEST events
 - Merge a pull request to trigger MERGE detection
 
 ### Release Events (Optional)
+
 - Create a release to trigger RELEASE events
 
 ## Sample Files
 
 This repo contains sample files to demonstrate webhook functionality:
+
 - `sample_code.py` - Python code sample
 - `data.json` - Sample data file
 - `README.md` - This documentation
