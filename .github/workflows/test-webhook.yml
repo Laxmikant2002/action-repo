@@ -1,0 +1,59 @@
+name: Test Webhook
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+    types: [opened, closed, reopened]
+  workflow_dispatch:
+    inputs:
+      event_type:
+        description: "Type of event to trigger"
+        required: true
+        default: "push"
+        type: choice
+        options:
+          - push
+          - pull_request
+          - ping
+
+jobs:
+  test-webhook:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Generate test event
+        run: |
+          echo "Event Type: ${{ github.event_name }}"
+          echo "Triggered by: ${{ github.event.inputs.event_type || github.event_name }}"
+          echo "Repository: ${{ github.repository }}"
+          echo "Ref: ${{ github.ref }}"
+          echo "SHA: ${{ github.sha }}"
+          echo "Actor: ${{ github.actor }}"
+
+      - name: Create test file for push events
+        if: github.event_name == 'push'
+        run: |
+          echo "This is a test commit to trigger push webhook" > test-file-${{ github.run_number }}.txt
+          echo "Created at: $(date)" >> test-file-${{ github.run_number }}.txt
+          git config --global user.name "GitHub Actions"
+          git config --global user.email "actions@github.com"
+          git add .
+          git commit -m "Test commit ${{ github.run_number }} - $(date)" || echo "No changes to commit"
+
+      - name: Simulate webhook payload
+        run: |
+          echo "Webhook payload would be sent to your configured endpoint"
+          echo "Event: ${{ github.event_name }}"
+          echo "Action: ${{ github.event.action }}"
+          echo "Number: ${{ github.event.number }}"
+
+      - name: Test local webhook (if running)
+        run: |
+          # This would test a local webhook endpoint if you have one running
+          echo "To test locally, run: python test_webhook.py"
+          echo "Make sure your webhook monitor is running on localhost:5000"
